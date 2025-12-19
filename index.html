@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMBER | Registro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <h1>LIMBER</h1>
+    <span>Plataforma de Registro Inteligente</span>
+</header>
+
+<main class="wrapper">
+    <section class="wizard">
+
+        <!-- Indicador -->
+        <div class="steps-indicator">
+            <div class="step active">1</div>
+            <div class="step">2</div>
+            <div class="step">3</div>
+            <div class="step">4</div>
+        </div>
+
+        <form id="wizardForm">
+
+            <!-- Paso 1 -->
+            <section class="step-panel active">
+                <h2>Datos Personales</h2>
+
+                <input placeholder="Nombre" id="firstName" required>
+                <input placeholder="Apellido" id="lastName" required>
+                <input type="email" placeholder="Correo electrónico" id="email" required>
+                <input placeholder="Teléfono" id="phone" required>
+            </section>
+
+            <!-- Paso 2 -->
+            <section class="step-panel">
+                <h2>Dirección</h2>
+
+                <input placeholder="Calle" id="street" required>
+                <input placeholder="Ciudad" id="city" required>
+                <input placeholder="Código Postal" id="zip" required>
+
+                <select id="country" required>
+                    <option value="">País</option>
+                    <option>Bolivia</option>
+                    <option>Argentina</option>
+                    <option>México</option>
+                    <option>España</option>
+                </select>
+            </section>
+
+            <!-- Paso 3 -->
+            <section class="step-panel">
+                <h2>Preferencias</h2>
+
+                <div class="chips">
+                    <button type="button" data-value="Tecnología">Tecnología</button>
+                    <button type="button" data-value="Deportes">Deportes</button>
+                    <button type="button" data-value="Música">Música</button>
+                    <button type="button" data-value="Viajes">Viajes</button>
+                </div>
+
+                <textarea placeholder="Comentarios adicionales"></textarea>
+            </section>
+
+            <!-- Paso 4 -->
+            <section class="step-panel">
+                <h2>Confirmación</h2>
+                <div id="summary"></div>
+
+                <label class="terms">
+                    <input type="checkbox" id="terms"> Acepto los términos
+                </label>
+            </section>
+
+            <!-- Navegación -->
+            <div class="nav-buttons">
+                <button type="button" id="prev">Anterior</button>
+                <button type="button" id="next">Siguiente</button>
+                <button type="submit" id="submit">Finalizar</button>
+            </div>
+
+        </form>
+    </section>
+</main>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h2>✔ Registro completado</h2>
+        <p>Bienvenido a LIMBER</p>
+        <button onclick="location.reload()">Cerrar</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
